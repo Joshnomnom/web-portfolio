@@ -4,7 +4,12 @@ import { motion } from 'framer-motion';
 import { GraduationCap, Code2, User } from 'lucide-react';
 
 const skills = [
-    "React Native", "React", "Firebase", "MongoDB", "TypeScript", "JavaScript"
+    { name: "React Native", url: "https://reactnative.dev" },
+    { name: "React", url: "https://react.dev" },
+    { name: "Firebase", url: "https://firebase.google.com" },
+    { name: "MongoDB", url: "https://www.mongodb.com" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org" },
+    { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" }
 ];
 
 export default function About() {
@@ -68,17 +73,20 @@ export default function About() {
 
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             {skills.map((skill, index) => (
-                                <motion.div
-                                    key={skill}
-                                    className="bg-zinc-50 border border-coffee-100 p-4 rounded-xl text-center hover:bg-white hover:shadow-md hover:border-coffee-300 transition-all cursor-default"
+                                <motion.a
+                                    key={skill.name}
+                                    href={skill.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="bg-zinc-50 border border-coffee-100 p-4 rounded-xl text-center hover:bg-white hover:shadow-md hover:border-coffee-300 transition-all cursor-pointer block"
                                     whileHover={{ y: -5 }}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1 }}
                                 >
-                                    <span className="font-medium text-coffee-800">{skill}</span>
-                                </motion.div>
+                                    <span className="font-medium text-coffee-800">{skill.name}</span>
+                                </motion.a>
                             ))}
                         </div>
                     </motion.div>
