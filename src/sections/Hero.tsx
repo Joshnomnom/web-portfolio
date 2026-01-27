@@ -7,7 +7,6 @@ export default function Hero() {
     return (
         <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
 
-            {/* Background Decor */}
             <div className="absolute top-1/4 -right-10 w-96 h-96 bg-coffee-200/30 rounded-full blur-3xl -z-10 animate-pulse" />
             <div className="absolute bottom-1/4 -left-10 w-72 h-72 bg-coffee-300/20 rounded-full blur-3xl -z-10" />
 
