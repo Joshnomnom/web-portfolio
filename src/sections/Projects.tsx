@@ -22,7 +22,7 @@ const projects = [
 
 export default function Projects() {
     return (
-        <section id="projects" className="py-20 bg-coffee-50">
+        <section id="projects" className="min-h-screen flex flex-col justify-center py-20 bg-coffee-50 snap-start">
             <div className="container mx-auto px-6">
                 <motion.div
                     className="text-center mb-16"

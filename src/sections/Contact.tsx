@@ -5,7 +5,7 @@ import { Mail, MapPin, Github, Linkedin, ArrowRight } from 'lucide-react';
 
 export default function Contact() {
     return (
-        <section id="contact" className="py-20 bg-white relative overflow-hidden">
+        <section id="contact" className="min-h-screen flex flex-col justify-center py-20 bg-white relative overflow-hidden snap-start">
             <div className="absolute top-0 right-0 w-64 h-64 bg-coffee-100 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 opacity-50" />
 
             <div className="container mx-auto px-6 relative z-10">
