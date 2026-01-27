@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+:root {
+    --background: #F9F8F6;
+    --foreground: #2D2420;
+
+    /* Palette */
+    --color-primary: #C9B59C;
+    --color-secondary: #D9CFC7;
+    --color-accent: #EFE9E3;
+    --color-text-main: #2D2420;
+    --color-text-muted: #6B5E55;
+
+    --font-sans: var(--font-inter);
+}
+
+@theme {
+    --color-coffee-50: #F9F8F6;
+    --color-coffee-100: #EFE9E3;
+    --color-coffee-200: #D9CFC7;
+    --color-coffee-300: #C9B59C;
+    --color-coffee-400: #A88B7D;
+    --color-coffee-500: #8C7063;
+    --color-coffee-800: #4A3B32;
+    --color-coffee-900: #2D2420;
+
+    --font-inter: var(--font-inter);
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-coffee-50);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-coffee-300);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-coffee-400);
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
