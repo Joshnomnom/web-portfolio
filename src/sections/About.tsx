@@ -14,7 +14,7 @@ const skills = [
 
 export default function About() {
     return (
-        <section id="about" className="min-h-screen flex flex-col justify-center py-20 bg-white snap-start">
+        <section id="about" className="min-h-screen flex flex-col justify-center py-20 bg-white">
             <div className="container mx-auto px-6">
                 <motion.div
                     className="text-center mb-16"

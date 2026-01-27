@@ -5,7 +5,7 @@ import { ArrowDown } from 'lucide-react';
 
 export default function Hero() {
     return (
-        <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 snap-start">
+        <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
 
             <div className="absolute top-1/4 -right-10 w-96 h-96 bg-coffee-200/30 rounded-full blur-3xl -z-10 animate-pulse" />
             <div className="absolute bottom-1/4 -left-10 w-72 h-72 bg-coffee-300/20 rounded-full blur-3xl -z-10" />
@@ -41,25 +41,7 @@ export default function Hero() {
                     Hi, I am <strong>Jakkapat Kaiya</strong>. A Mobile Developer specializing in React Native and Firebase, creating seamless digital experiences.
                 </motion.p>
 
-                <motion.div
-                    className="flex justify-center gap-4"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.6 }}
-                >
-                    <a
-                        href="#projects"
-                        className="px-8 py-3 bg-coffee-900 text-white rounded-full font-medium hover:bg-coffee-800 transition-all hover:scale-105 shadow-lg shadow-coffee-900/20"
-                    >
-                        View Projects
-                    </a>
-                    <a
-                        href="#contact"
-                        className="px-8 py-3 bg-white text-coffee-900 border border-coffee-200 rounded-full font-medium hover:bg-coffee-50 transition-all hover:scale-105"
-                    >
-                        Contact Me
-                    </a>
-                </motion.div>
+
             </div>
 
             {/* Scroll indicator */}
