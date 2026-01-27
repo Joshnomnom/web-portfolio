@@ -34,8 +34,14 @@ export default function Contact() {
                             </a>
 
                             <div className="flex gap-4">
-                                <a href="https://github.com/Joshnomnom" target="_blank" rel="noopener noreferrer" className="p-3 bg-coffee-800 rounded-full hover:bg-coffee-700 transition-colors text-white">
-                                    <Github size={24} />
+                                <a
+                                    href="https://github.com/Joshnomnom"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-3 px-6 py-3 bg-coffee-800 rounded-full font-bold hover:bg-coffee-700 transition-colors text-white"
+                                >
+                                    <Github size={20} />
+                                    <span>Joshnomnom</span>
                                 </a>
                                 {/* LinkedIn placeholder if added later (commented out for now as user provided no link) */}
                                 {/* <a href="#" className="p-3 bg-coffee-800 rounded-full hover:bg-coffee-700 transition-colors text-white"><Linkedin size={24} /></a> */}
