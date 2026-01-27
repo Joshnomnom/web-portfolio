@@ -7,14 +7,14 @@ const projects = [
     {
         name: "Beluga",
         description: "Beluga is a social media application built with React Native and Firebase, allowing users to create profiles, share posts with images, follow friends, like and comment on posts.",
-        stack: ["React Native", "Expo", "Firebase", "React Navigation"],
+        stack: ["React Native", "Expo", "Firebase"],
         link: "https://github.com/Joshnomnom/e.g.-Beluga-.git",
         color: "bg-blue-50" // Just a subtle variation
     },
     {
         name: "InternShip",
         description: "Create mock up mobile application form company website.",
-        stack: ["React Native", "Expo", "Firebase", "React Navigation", "Expo Image Picker"],
+        stack: ["React Native", "Expo", "Firebase"],
         link: null, // No link provided in input
         color: "bg-orange-50"
     }
