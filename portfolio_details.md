@@ -33,7 +33,3 @@ React native, react, firebase, mongodb, typescript, javascript
 **Email**: gogo01helo@gmail.com
 **GitHub**: [\[URL\]](https://github.com/Joshnomnom)
 **Location**: Bangkok, Thailand
-
-## 5. Design Preferences (Optional)
-**Any specific preferences for the "Coffee" theme?** (e.g. minimalist, vintage, modern):
-[minimalist and modern theme color( C9B59C, D9CFC7, EFE9E3, F9F8F6) have a trick or animation when scroll hover or action to make website more alive and interesting]

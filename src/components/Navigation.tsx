@@ -4,10 +4,8 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const sections = [
-    { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'hero', label: 'START' },
+    { id: 'panels', label: 'SELECT' },
 ];
 
 export default function Navigation() {
@@ -30,46 +28,46 @@ export default function Navigation() {
     }, []);
 
     const scrollToSection = (id: string) => {
-        window.dispatchEvent(new CustomEvent('portfolio-scroll-to', {
-            detail: { sectionId: id }
-        }));
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
     };
 
 
     const getRadialPosition = (index: number, total: number) => {
         if (!isHovered) return { x: 0, y: 0 };
 
-        const radius = 35; // Even closer - very tight focal bloom
-        const startAngle = Math.PI; // 180 degrees (straight left)
-        const spreadAngle = Math.PI / 1.5; // Tighter arc
+        const radius = 40;
+        const startAngle = Math.PI;
+        const spreadAngle = Math.PI / 1.5;
 
-        // Offset angle based on index
         const angle = startAngle + (index - (total - 1) / 2) * (spreadAngle / total);
 
         return {
             x: Math.cos(angle) * radius,
-            y: -Math.sin(angle) * (radius * 2.2) // Inverted Y (Home on top) and stretched for legibility
+            y: -Math.sin(angle) * (radius * 2.5)
         };
     };
 
     return (
         <div
-            className="fixed right-0 top-1/2 -translate-y-1/2 z-[100] flex items-center justify-end group transition-all duration-500 mix-blend-difference"
+            className="fixed right-0 top-1/2 -translate-y-1/2 z-[100] flex items-center justify-end group transition-all duration-500"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             style={{ width: isHovered ? '200px' : '80px', height: '200px' }}
         >
             {/* The Central Hub Dot */}
             <motion.div
-                className="w-5 h-5 bg-white rounded-full cursor-pointer z-20 shadow-2xl mr-10 flex items-center justify-center border border-white/30"
-                animate={isHovered ? { scale: 0.65 } : { scale: [1, 1.15, 1] }}
-                transition={isHovered ? { duration: 0.3 } : { duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-6 h-6 bg-[#f2cc0f] cursor-pointer z-20 shadow-[0_0_20px_rgba(242,204,15,0.5)] mr-10 flex items-center justify-center skew-x-[-12deg]"
+                animate={isHovered ? { scale: 0.8 } : { scale: [1, 1.2, 1] }}
+                transition={isHovered ? { duration: 0.3 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
                 {!isHovered && (
                     <motion.div
-                        className="absolute inset-0 rounded-full bg-white/40 -z-10"
-                        animate={{ scale: [1, 3], opacity: [0.5, 0] }}
-                        transition={{ duration: 2, repeat: Infinity }}
+                        className="absolute inset-0 bg-[#f2cc0f]/40 -z-10"
+                        animate={{ scale: [1, 2.5], opacity: [0.5, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
                     />
                 )}
             </motion.div>
@@ -84,9 +82,9 @@ export default function Navigation() {
                             e.preventDefault();
                             scrollToSection(section.id);
                         }}
-                        className={`absolute text-[16px] tracking-[0.3em] font-bold transition-all duration-300 z-30 whitespace-nowrap py-2 px-4 right-[58px] ${activeSection === section.id
-                            ? 'text-white scale-110'
-                            : 'text-white/60 hover:text-white'
+                        className={`absolute text-[#f2cc0f] text-lg tracking-widest font-black transition-all duration-300 z-30 whitespace-nowrap py-2 px-4 right-[60px] game-ui-text black-stroke ${activeSection === section.id
+                            ? 'scale-110 opacity-100'
+                            : 'opacity-60 hover:opacity-100'
                             }`}
                         initial={{ x: 0, y: 0, opacity: 0, scale: 0.3 }}
                         animate={isHovered ? {
@@ -103,10 +101,10 @@ export default function Navigation() {
                         transition={{
                             duration: 0.4,
                             ease: [0.33, 1, 0.68, 1],
-                            delay: isHovered ? index * 0.03 : 0
+                            delay: isHovered ? index * 0.05 : 0
                         }}
                     >
-                        {section.label.toUpperCase()}
+                        {section.label}
                     </motion.button>
                 );
             })}
