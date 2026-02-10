@@ -54,7 +54,7 @@ export default function About() {
                             <p className="text-coffee-600 mb-2">Chalermphrakiat Sakon Nakhon Province Campus</p>
                             <div className="flex justify-between items-center mt-4 pt-4 border-t border-coffee-200">
                                 <span className="font-medium text-coffee-800">B.S. Computer Science</span>
-                                <span className="px-3 py-1 bg-coffee-200/50 text-coffee-900 rounded-full text-sm font-semibold">GPA 3.49</span>
+                                <span className="px-3 py-1 bg-coffee-200/50 text-coffee-900 rounded-full text-sm font-semibold">GPA 3.54</span>
                             </div>
                         </div>
                     </motion.div>
