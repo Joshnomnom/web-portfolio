@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function ProjectsList() {
     const projects = [
@@ -55,13 +56,14 @@ export default function ProjectsList() {
                                 </div>
 
                                 <div className="md:w-3/4 group">
-                                    <motion.div
+                                    <Link
+                                        href={`/projects/${project.name.toLowerCase()}`}
                                         className="inline-block relative px-8 py-4 -ml-8 group-hover:bg-[#151515] transition-all duration-500 ease-out"
                                     >
                                         <h3 className="text-5xl md:text-8xl lg:text-9xl font-medium text-[#151515] group-hover:text-[#FA9CC6] leading-none tracking-tighter transition-colors duration-500">
                                             {project.name}
                                         </h3>
-                                    </motion.div>
+                                    </Link>
                                     <p className="mt-12 text-xl md:text-2xl text-[#151515]/60 max-w-2xl leading-relaxed font-serif group-hover:text-[#151515] transition-colors duration-500">
                                         {project.description}
                                     </p>

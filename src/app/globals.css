@@ -83,4 +83,8 @@ body {
     .text-balance {
         text-wrap: balance;
     }
+
+    .mask-gradient-bottom {
+        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    }
 }
