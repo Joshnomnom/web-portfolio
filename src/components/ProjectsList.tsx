@@ -7,6 +7,7 @@ export default function ProjectsList() {
     const projects = [
         {
             id: '01',
+            slug: 'beluga',
             name: 'Beluga',
             description: 'A social media platform engineered for high-engagement interactions, featuring robust profile management and real-time content sharing.',
             tech: 'React Native / Firebase / Expo',
@@ -14,10 +15,27 @@ export default function ProjectsList() {
         },
         {
             id: '02',
+            slug: 'internship',
             name: 'InternShip',
             description: 'A meticulous translation of enterprise web interfaces into high-performance mobile prototypes.',
             tech: 'React Native / UI Engineering',
             link: '#'
+        },
+        {
+            id: '03',
+            slug: 'lungeak-menu',
+            name: 'Local Eatery Menu',
+            description: 'A high-performance digital menu designed for speed and clarity, specifically optimized for mobile devices.',
+            tech: 'Next.js / React / Tailwind',
+            link: 'https://lungeak-menu.vercel.app'
+        },
+        {
+            id: '04',
+            slug: 'lungeakpos',
+            name: 'Basic POS System',
+            description: 'A lightweight, robust POS system built for small businesses to manage inventory and sales efficiently.',
+            tech: 'Next.js / TypeScript / Firebase',
+            link: 'https://lungeakpos.vercel.app'
         }
     ];
 
@@ -57,7 +75,7 @@ export default function ProjectsList() {
 
                                 <div className="md:w-3/4 group">
                                     <Link
-                                        href={`/projects/${project.name.toLowerCase()}`}
+                                        href={`/projects/${project.slug}`}
                                         className="inline-block relative px-8 py-4 -ml-8 group-hover:bg-[#151515] transition-all duration-500 ease-out"
                                     >
                                         <h3 className="text-5xl md:text-8xl lg:text-9xl font-medium text-[#151515] group-hover:text-[#FA9CC6] leading-none tracking-tighter transition-colors duration-500">

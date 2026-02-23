@@ -24,6 +24,57 @@ const projectData = {
         demo: null,
         mainImage: "/images/projects/beluga/app_showscreen.png",
         mainVideo: "/images/projects/beluga/app_video.mp4"
+    },
+    internship: {
+        name: "InternShip",
+        title: "InternShip - Mobile Prototype",
+        description: "A meticulous translation of enterprise web interfaces into high-performance mobile prototypes, focusing on UX/UI fidelity and interaction speed.",
+        features: [
+            "Mobile-first responsive design",
+            "Consistent enterprise-grade UI scaling",
+            "High-performance list rendering",
+            "Custom navigation patterns",
+            "Smooth transition animations"
+        ],
+        stack: ["React Native", "Expo", "UI Engineering"],
+        github: null,
+        demo: null,
+        mainImage: "/images/projects/projectPanel2.jpg",
+        mainVideo: null
+    },
+    'lungeak-menu': {
+        name: "Local Eatery Menu",
+        title: "Menu System - Local Eatery",
+        description: "A high-performance digital menu designed for speed and clarity, specifically optimized for mobile devices to enhance the dining experience.",
+        features: [
+            "Multi-language support (Chinese/English)",
+            "Dynamic menu categorization",
+            "Interactive dish detail views",
+            "Optimized image loading",
+            "Zero-latency browsing experience"
+        ],
+        stack: ["Next.js", "React", "Tailwind CSS"],
+        github: null,
+        demo: "https://lungeak-menu.vercel.app",
+        mainImage: "/images/projects/menu/menu.png",
+        mainVideo: null
+    },
+    lungeakpos: {
+        name: "Basic POS System",
+        title: "POS - Basic Point of Sale",
+        description: "A lightweight, robust POS system built for small businesses to manage inventory and sales with minimal overhead and maximum efficiency.",
+        features: [
+            "Real-time inventory management",
+            "Simplified sales dashboard",
+            "Quick item addition/removal",
+            "Firebase integration for data persistence",
+            "Mobile-first checkout interface"
+        ],
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Lucide React"],
+        github: null,
+        demo: "https://lungeakpos.vercel.app",
+        mainImage: "/images/projects/mobilepos/mobilepos.png",
+        mainVideo: null
     }
 };
 
