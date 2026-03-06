@@ -10,8 +10,8 @@ export default function Footer() {
                             Let's build the <br />
                             next big <span className="text-[#ea638c] italic">thing</span> together.
                         </h2>
-                        <a href="mailto:gogo01helo@gmail.com" className="group text-xl md:text-2xl text-white/60 hover:text-white transition-colors duration-300 font-serif">
-                            gogo01helo@gmail.com
+                        <a href="mailto:jakkapat.kai@gmail.com" className="group text-xl md:text-2xl text-white/60 hover:text-white transition-colors duration-300 font-serif">
+                            jakkapat.kai@gmail.com
                             <div className="h-[1px] w-0 group-hover:w-full bg-[#ea638c] transition-all duration-500 mt-1" />
                         </a>
                     </div>

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export default function ProjectsList() {
     const projects = [
@@ -9,33 +10,21 @@ export default function ProjectsList() {
             id: '01',
             slug: 'beluga',
             name: 'Beluga',
-            description: 'A social media platform engineered for high-engagement interactions, featuring robust profile management and real-time content sharing.',
-            tech: 'React Native / Firebase / Expo',
-            link: 'https://github.com/Joshnomnom/e.g.-Beluga-.git'
         },
         {
             id: '02',
             slug: 'internship',
             name: 'InternShip',
-            description: 'A meticulous translation of enterprise web interfaces into high-performance mobile prototypes.',
-            tech: 'React Native / UI Engineering',
-            link: '#'
         },
         {
             id: '03',
             slug: 'lungeak-menu',
             name: 'Local Eatery Menu',
-            description: 'A high-performance digital menu designed for speed and clarity, specifically optimized for mobile devices.',
-            tech: 'Next.js / React / Tailwind',
-            link: 'https://lungeak-menu.vercel.app'
         },
         {
             id: '04',
             slug: 'lungeakpos',
             name: 'Basic POS System',
-            description: 'A lightweight, robust POS system built for small businesses to manage inventory and sales efficiently.',
-            tech: 'Next.js / TypeScript / Firebase',
-            link: 'https://lungeakpos.vercel.app'
         }
     ];
 
@@ -55,40 +44,30 @@ export default function ProjectsList() {
                     <div className="flex-grow h-[1px] bg-[#151515]/10" />
                 </motion.div>
 
-                <div className="space-y-40">
+                <div className="space-y-12">
                     {projects.map((project, index) => (
                         <motion.div
                             key={project.name}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, delay: index * 0.2 }}
+                            transition={{ duration: 0.8, delay: index * 0.1 }}
                             viewport={{ once: true }}
-                            className="group relative"
+                            className="group flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-[#151515]/10 last:border-0"
                         >
-                            <div className="flex flex-col md:flex-row gap-12 md:gap-24 relative z-10 transition-all duration-700">
-                                <div className="md:w-1/4">
-                                    <span className="text-sm font-medium text-[#151515]/20 block mb-2">{project.id}</span>
-                                    <span className="text-xs uppercase tracking-widest text-[#89023e] font-bold block">
-                                        {project.tech}
-                                    </span>
-                                </div>
-
-                                <div className="md:w-3/4 group">
-                                    <Link
-                                        href={`/projects/${project.slug}`}
-                                        className="inline-block relative px-8 py-4 -ml-8 group-hover:bg-[#151515] transition-all duration-500 ease-out"
-                                    >
-                                        <h3 className="text-5xl md:text-8xl lg:text-9xl font-medium text-[#151515] group-hover:text-[#FA9CC6] leading-none tracking-tighter transition-colors duration-500">
-                                            {project.name}
-                                        </h3>
-                                    </Link>
-                                    <p className="mt-12 text-xl md:text-2xl text-[#151515]/60 max-w-2xl leading-relaxed font-serif group-hover:text-[#151515] transition-colors duration-500">
-                                        {project.description}
-                                    </p>
-                                </div>
+                            <div className="flex items-center gap-8 mb-6 md:mb-0">
+                                <span className="text-sm font-medium text-[#151515]/20">{project.id}</span>
+                                <h3 className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter group-hover:text-[#89023e] transition-colors duration-500">
+                                    {project.name}
+                                </h3>
                             </div>
 
-                            <div className="absolute -bottom-20 left-0 w-full h-[1px] bg-[#151515]/10" />
+                            <Link
+                                href={`/projects/${project.slug}`}
+                                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#151515] text-[#FA9CC6] rounded-full text-sm font-bold hover:bg-[#89023e] hover:text-white transition-all duration-300 transform group-hover:scale-105"
+                            >
+                                Details
+                                <ArrowRight className="w-4 h-4" />
+                            </Link>
                         </motion.div>
                     ))}
                 </div>
