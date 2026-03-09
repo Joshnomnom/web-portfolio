@@ -18,10 +18,10 @@ export default function About() {
                             Introduction / 01
                         </span>
                         <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium leading-[1.1] text-[#151515] tracking-tight">
-                            Crafting mobile experiences with <span className="text-[#89023e] italic">passion</span> and precision.
+                            Create experiences with <span className="text-[#89023e] italic">passion</span> and precision.
                         </h2>
                         <p className="mt-12 text-xl md:text-2xl text-[#151515]/60 max-w-2xl leading-relaxed font-serif">
-                            A junior mobile developer who is passionate about building mobile applications that merge functional excellence with aesthetic delight.
+                            A junior developer who is passionate about building web and mobile applications that merge functional excellence with aesthetic delight.
                         </p>
                     </motion.div>
 
@@ -42,7 +42,7 @@ export default function About() {
                                     <p className="text-[#151515]/60 text-sm leading-relaxed">
                                         Bachelor’s Degree of Science <br />
                                         Computer Science <br />
-                                        <span className="text-[#89023e] font-bold mt-2 block">GPA 3.49</span>
+                                        <span className="text-[#89023e] font-bold mt-2 block">GPA 3.54</span>
                                     </p>
                                 </div>
                             </div>

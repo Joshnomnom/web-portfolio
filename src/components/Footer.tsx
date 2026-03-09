@@ -34,10 +34,10 @@ export default function Footer() {
 
                 <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
                     <span className="text-[10px] uppercase tracking-[0.4em] text-white/20 font-bold">
-                        &copy; 2026 Jakkapat Kaiya — Purely Handcrafted
+                        &copy; 2026 Jakkapat Kaiya
                     </span>
                     <span className="text-[10px] uppercase tracking-[0.4em] text-white/20 font-bold">
-                        Mobile Developer Portfolio
+                        Developer Portfolio
                     </span>
                 </div>
             </div>
