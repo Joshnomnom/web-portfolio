@@ -134,7 +134,7 @@ export const services = [
         title: 'Web apps',
         blurb: 'Fast, responsive sites and tools with Next.js and TypeScript.',
         tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-        projects: ['lungeak-menu', 'lungeakpos', 'poker'],
+        projects: ['snap-room', 'lungeak-menu', 'lungeakpos', 'poker'],
     },
     {
         title: 'Interface design',
@@ -174,8 +174,37 @@ export type Project = {
 
 export const projects: Project[] = [
     {
-        slug: 'beluga',
+        slug: 'snap-room',
         id: '01',
+        name: 'The Snap Room',
+        kind: 'Web app',
+        tagline: 'A retro photo booth that lives in your browser.',
+        description:
+            'The Snap Room is a private photo booth that runs entirely in the browser. Pick one of four machines, each with its own film look, paper, countdown and sounds, step inside, and watch your strip print out of the slot and develop. Decorate it with stickers and a pen, then download, share or pin it to your wall. Nothing is uploaded or stored on a server.',
+        features: [
+            "Four machines ('62 Chemical, '79 Color, '98 Sticker, '04 Disposable), each with its own film look, paper and sounds",
+            'Film mode shoots the whole strip in one press; digital mode allows retakes',
+            'Film-look pipeline at capture: color drift, vignette, halation and grain',
+            'Strip prints out of the slot and develops, with synced motor and shutter sounds',
+            'Decorate with die-cut stickers and a pen, with undo and captions',
+            'Exports as PNG, a print-ready 4×6 in sheet at 300 dpi, or a flipbook GIF from a hand-written encoder',
+            'Scrapbook wall saved in IndexedDB, on this device only',
+        ],
+        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Canvas', 'Web Audio'],
+        github: 'https://github.com/Joshnomnom/photobooth',
+        demo: 'https://sporbooth.vercel.app',
+        image: {
+            src: '/images/projects/snaproom/booth.png',
+            width: 1440,
+            height: 900,
+            alt: "The Snap Room: a row of photo booths with the '79 Color machine selected and the strip setup panel beside it",
+            fit: 'cover',
+        },
+        video: null,
+    },
+    {
+        slug: 'beluga',
+        id: '02',
         name: 'Beluga',
         kind: 'Mobile app',
         tagline: 'A social media app built with React Native and Firebase.',
@@ -204,7 +233,7 @@ export const projects: Project[] = [
     },
     {
         slug: 'poker',
-        id: '02',
+        id: '03',
         name: 'The House Always Wins',
         kind: 'Browser game',
         tagline: 'A poker roguelike set in a haunted pixel casino.',
@@ -232,7 +261,7 @@ export const projects: Project[] = [
     },
     {
         slug: 'lungeak-menu',
-        id: '03',
+        id: '04',
         name: 'Local Eatery Menu',
         kind: 'Web app',
         tagline: 'A fast digital menu for a local eatery, optimised for phones.',
@@ -259,7 +288,7 @@ export const projects: Project[] = [
     },
     {
         slug: 'lungeakpos',
-        id: '04',
+        id: '05',
         name: 'Basic POS System',
         kind: 'Web app',
         tagline: 'A lightweight point-of-sale system for small businesses.',

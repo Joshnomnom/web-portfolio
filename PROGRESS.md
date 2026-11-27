@@ -44,19 +44,24 @@ Preloader curtain, custom cursor, magnetic buttons, split-text headings, scroll-
 - Added "The House Always Wins" (slug `poker`), the poker roguelike from `D:\Antigravity\poker\game`. Screenshots are real, taken from the game running locally: `public/images/projects/poker/gameplay.png` (used on the card) and `title.png` (not used yet).
 - `EasterEgg.tsx`: Konami code (up up down down left right left right B A) rains card suits and shows a toast.
 
+### v5: The Snap Room
+- Added "The Snap Room" (slug `snap-room`), the browser photo booth from `D:\Antigravity\photo`, as the first project. Live demo https://sporbooth.vercel.app, source https://github.com/Joshnomnom/photobooth.
+- Screenshot `public/images/projects/snaproom/booth.png` is real, taken from the live site with headless Chrome (1440×900).
+
 ## Current projects on the site
 
-1. Beluga (mobile app)
-2. The House Always Wins (browser game)
-3. Local Eatery Menu (web app)
-4. Basic POS System (web app)
+1. The Snap Room (web app)
+2. Beluga (mobile app)
+3. The House Always Wins (browser game)
+4. Local Eatery Menu (web app)
+5. Basic POS System (web app)
 
 ## Other projects in D:\Antigravity that were looked at
 
 Not added yet, with the reason:
 
 - `pirate-harbor`: good candidate (Phaser + Express, no database), but it has over 1,100 sprite files, which was too many to copy for a test run. Running it on this PC and taking a screenshot by hand would be the easy way to add it.
-- `photo`, `GachaFarm`: built on Cloudflare Workers tooling, not tried.
+- `GachaFarm`: built on Cloudflare Workers tooling, not tried.
 - `pokemon`: needs two servers plus the external PokéAPI, not tried.
 - `skullheart`, `IllTryMyBest`: need Docker and a database.
 - `myCoolStuff`: needs Firebase keys.
