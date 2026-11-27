@@ -1,54 +1,74 @@
-'use client';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { experience, profile, projects, skills } from '@/data/site';
+import CountUp from '@/components/CountUp';
+import Reveal from '@/components/Reveal';
+import ScrollWords from '@/components/ScrollWords';
+import SkillPlayground from '@/components/SkillPlayground';
 
-import { motion } from 'framer-motion';
+const current = experience.find((job) => job.current);
 
 export default function About() {
-    return (
-        <section className="pt-32 pb-48 px-12 md:px-24">
-            <div className="max-w-5xl mx-auto">
-                <div className="flex flex-col md:flex-row gap-20 items-start">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1 }}
-                        viewport={{ once: true }}
-                        className="w-full md:w-2/3"
-                    >
-                        <span className="text-xs uppercase tracking-[0.3em] text-[#151515]/30 mb-12 block font-medium">
-                            Introduction / 01
-                        </span>
-                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium leading-[1.1] text-[#151515] tracking-tight">
-                            Create experiences with <span className="text-[#89023e] italic">passion</span> and precision.
-                        </h2>
-                        <p className="mt-12 text-xl md:text-2xl text-[#151515]/60 max-w-2xl leading-relaxed font-serif">
-                            A junior developer who is passionate about building web and mobile applications that merge functional excellence with aesthetic delight.
-                        </p>
-                    </motion.div>
+    const stats = [
+        { value: projects.length, pad: 2, label: 'Projects built' },
+        { value: projects.filter((p) => p.demo).length, pad: 2, label: 'Live on the web' },
+        { value: skills.flatMap((g) => g.items).length, pad: 2, label: 'Tools in the box' },
+        { value: Number(profile.education.gpa), decimals: 2, label: `GPA, ${profile.education.school}` },
+    ];
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 0.3 }}
-                        viewport={{ once: true }}
-                        className="w-full md:w-1/3 pt-12 md:pt-32"
-                    >
-                        <div className="space-y-12">
-                            <div>
-                                <h3 className="text-xs uppercase tracking-[0.2em] text-[#151515]/40 mb-6 italic border-b border-[#151515]/10 pb-2">
-                                    Academic Path
-                                </h3>
-                                <div className="space-y-4">
-                                    <p className="text-xl font-medium text-[#151515]">Kasetsart University</p>
-                                    <p className="text-[#151515]/60 text-sm leading-relaxed">
-                                        Bachelor’s Degree of Science <br />
-                                        Computer Science <br />
-                                        <span className="text-[#89023e] font-bold mt-2 block">GPA 3.54</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
+    return (
+        <section id="about" className="pb-28 md:pb-40">
+            <div className="shell">
+                <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
+                    <Reveal className="lg:col-span-3">
+                        <p className="eyebrow text-ink/60">About / 03</p>
+                        {current && (
+                            <Link
+                                href="/profile#experience-heading"
+                                className="group mt-6 flex items-center gap-2.5 text-sm font-semibold text-ink/70 transition-colors hover:text-wine"
+                            >
+                                <span className="relative inline-flex size-2 shrink-0">
+                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-wine opacity-60" />
+                                    <span className="relative inline-flex size-2 rounded-full bg-wine" />
+                                </span>
+                                Currently at {current.company}
+                                <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                            </Link>
+                        )}
+                    </Reveal>
+
+                    <div className="lg:col-span-9">
+                        <ScrollWords
+                            className="display text-[clamp(1.9rem,4.6vw,4rem)] font-normal leading-[1.12]"
+                            text={`I'm ${profile.name.split(' ')[0]}, a junior developer in Bangkok who cares as much about how an app *feels* as how it works. My academic path is ${profile.education.field} at ${profile.education.school}, and right now I build *backend* systems at *Biza* alongside my own *mobile* and *web* projects.`}
+                        />
+
+                        <Reveal className="mt-10">
+                            <Link
+                                href="/profile"
+                                className="group inline-flex items-center gap-2 border-b border-ink/30 pb-1 font-semibold transition-colors hover:border-wine hover:text-wine"
+                            >
+                                Full profile, skills and contact
+                                <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
+                            </Link>
+                        </Reveal>
+                    </div>
                 </div>
+
+                <dl className="my-16 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-ink/15 py-10 md:my-24 md:grid-cols-4 md:py-14">
+                    {stats.map((stat, i) => (
+                        <Reveal key={stat.label} delay={i * 0.07} className="flex flex-col-reverse">
+                            <dt className="eyebrow mt-4 text-ink/65">{stat.label}</dt>
+                            <dd className="display text-6xl font-medium leading-none text-wine md:text-8xl">
+                                <CountUp value={stat.value} decimals={stat.decimals} pad={stat.pad} />
+                            </dd>
+                        </Reveal>
+                    ))}
+                </dl>
+
+                <Reveal>
+                    <SkillPlayground />
+                </Reveal>
             </div>
         </section>
     );

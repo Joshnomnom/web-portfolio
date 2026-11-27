@@ -1,217 +1,203 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ArrowLeft, Github, ExternalLink, CheckCircle2, Globe } from 'lucide-react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight, Github, Globe } from 'lucide-react';
+import AutoVideo from '@/components/AutoVideo';
+import ImageReveal from '@/components/ImageReveal';
+import Magnetic from '@/components/Magnetic';
+import Reveal from '@/components/Reveal';
+import SplitText from '@/components/SplitText';
+import { getNextProject, getProject, projects } from '@/data/site';
 
-const projectData = {
-    beluga: {
-        id: '01',
-        name: "Beluga",
-        title: "Beluga - Social Media App",
-        description: "Beluga is a social media application built with React Native and Firebase, allowing users to create profiles, share posts with images, follow friends, like and comment on posts.",
-        features: [
-            "User authentication (sign up, sign in, sign out)",
-            "Profile creation and editing",
-            "Post creation with text and multiple images",
-            "Like and comment on posts",
-            "Follow/unfollow other users",
-            "Real-time updates for posts, likes, and comments",
-            "Image upload and storage"
-        ],
-        stack: ["React Native", "Expo", "Firebase", "React Navigation", "Expo Image Picker"],
-        github: "https://github.com/Joshnomnom/e.g.-Beluga-.git",
-        demo: null,
-        mainImage: "/images/projects/beluga/app_showscreen.png",
-        mainVideo: "/images/projects/beluga/app_video.mp4"
-    },
-    internship: {
-        id: '02',
-        name: "InternShip",
-        title: "InternShip - Mobile Prototype",
-        description: "A meticulous translation of enterprise web interfaces into high-performance mobile prototypes, focusing on UX/UI fidelity and interaction speed.",
-        features: [
-            "Mobile-first responsive design",
-            "Consistent enterprise-grade UI scaling",
-            "High-performance list rendering",
-            "Custom navigation patterns",
-            "Smooth transition animations"
-        ],
-        stack: ["React Native", "Expo", "UI Engineering"],
-        github: null,
-        demo: null,
-        mainImage: "/images/projects/projectPanel2.jpg",
-        mainVideo: null
-    },
-    'lungeak-menu': {
-        id: '03',
-        name: "Local Eatery Menu",
-        title: "Menu System - Local Eatery",
-        description: "A high-performance digital menu designed for speed and clarity, specifically optimized for mobile devices to enhance the dining experience.",
-        features: [
-            "Multi-language support (Chinese/English)",
-            "Dynamic menu categorization",
-            "Interactive dish detail views",
-            "Optimized image loading",
-            "Zero-latency browsing experience"
-        ],
-        stack: ["Next.js", "React", "Tailwind CSS"],
-        github: null,
-        demo: "https://lungeak-menu.vercel.app",
-        mainImage: "/images/projects/menu/menu.png",
-        mainVideo: null
-    },
-    lungeakpos: {
-        id: '04',
-        name: "Basic POS System",
-        title: "POS - Basic Point of Sale",
-        description: "A lightweight, robust POS system built for small businesses to manage inventory and sales with minimal overhead and maximum efficiency.",
-        features: [
-            "Real-time inventory management",
-            "Simplified sales dashboard",
-            "Quick item addition/removal",
-            "Firebase integration for data persistence",
-            "Checkout interface"
-        ],
-        stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Lucide React"],
-        github: null,
-        demo: "https://lungeakpos.vercel.app",
-        mainImage: "/images/projects/mobilepos/mobilepos.png",
-        mainVideo: null
-    }
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export default function ProjectShowcase() {
-    const params = useParams();
-    const slug = params.slug as string;
-    const project = projectData[slug as keyof typeof projectData];
+// Every project page is rendered to static HTML at build time.
+export function generateStaticParams() {
+    return projects.map((project) => ({ slug: project.slug }));
+}
 
-    if (!project) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[#FA9CC6]">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold text-[#151515] mb-4">Project Not Found</h1>
-                    <Link href="/" className="text-[#89023e] hover:underline flex items-center justify-center gap-2">
-                        <ArrowLeft size={18} /> Back to Portfolio
-                    </Link>
-                </div>
-            </div>
-        );
-    }
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params;
+    const project = getProject(slug);
+    if (!project) return {};
+
+    return {
+        title: `${project.name} — ${project.kind}`,
+        description: project.description,
+        alternates: { canonical: `/projects/${project.slug}` },
+        openGraph: {
+            title: `${project.name} — ${project.kind}`,
+            description: project.description,
+            url: `/projects/${project.slug}`,
+            images: [{ url: project.image.src, width: project.image.width, height: project.image.height, alt: project.image.alt }],
+        },
+    };
+}
+
+export default async function ProjectPage({ params }: Props) {
+    const { slug } = await params;
+    const project = getProject(slug);
+    if (!project) notFound();
+
+    const next = getNextProject(project.slug);
+    const isTall = project.image.height > project.image.width * 1.2;
 
     return (
-        <main className="min-h-screen bg-[#FA9CC6] text-[#151515] selection:bg-[#ea638c] selection:text-white flex flex-col">
-            <Header />
+        <article>
+            <header className="relative overflow-clip pb-14 pt-32 md:pb-20 md:pt-44">
+                <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_50%,transparent)]">
+                    <div className="absolute -right-40 -top-40 size-[36rem] rounded-full bg-rose/35 blur-[120px]" />
+                </div>
 
-            <div className="flex-grow pt-40 pb-24 px-12 md:px-24">
-                <div className="max-w-6xl mx-auto">
-                    {/* Compact Hero - Similar to Home but "Smaller" */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="flex flex-col md:flex-row gap-8 md:gap-24 mb-24"
-                    >
-                        <div className="md:w-1/3">
-                            <span className="text-sm font-medium text-[#151515]/20 block mb-2">{project.id}</span>
-                            <div className="flex flex-wrap gap-2 mb-8">
-                                {project.stack.map((tech) => (
-                                    <span key={tech} className="text-[10px] uppercase tracking-widest text-[#89023e] font-bold border border-[#89023e]/20 px-3 py-1 rounded-full">
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
+                <div className="shell">
+                    <Reveal y={12}>
+                        <Link
+                            href="/#work"
+                            className="eyebrow group mb-12 inline-flex items-center gap-2 text-ink/70 transition-colors hover:text-wine"
+                        >
+                            <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+                            All work
+                        </Link>
+                    </Reveal>
 
-                            <div className="flex gap-4 mb-8">
-                                {project.github && (
-                                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="p-3 bg-[#151515]/5 hover:bg-[#89023e] hover:text-white rounded-full transition-all duration-300">
-                                        <Github size={20} />
-                                    </a>
-                                )}
-                                {project.demo && (
-                                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="p-3 bg-[#151515]/5 hover:bg-[#89023e] hover:text-white rounded-full transition-all duration-300">
-                                        <Globe size={20} />
-                                    </a>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="md:w-2/3">
-                            <h1 className="text-6xl md:text-8xl font-medium tracking-tighter leading-none mb-8">
-                                {project.name}
-                            </h1>
-                            <p className="text-xl md:text-2xl text-[#151515]/60 max-w-2xl leading-relaxed font-serif mb-12">
-                                {project.description}
+                    <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-end">
+                        <Reveal className="lg:col-span-8">
+                            <p className="eyebrow mb-6 flex items-center gap-3 text-ink/70">
+                                <span className="text-wine">{project.id}</span>
+                                <span className="h-px w-8 bg-ink/30" />
+                                {project.kind}
                             </p>
+                            <h1 className="display text-[clamp(3rem,10vw,8.5rem)] font-medium leading-[0.92]">
+                                <SplitText text={project.name} delay={0.35} />
+                            </h1>
+                        </Reveal>
+
+                        <Reveal className="lg:col-span-4" delay={0.1}>
+                            <p className="text-lg leading-relaxed text-ink/75 md:text-xl">{project.description}</p>
+
+                            {(project.demo || project.github) && (
+                                <div className="mt-8 flex flex-wrap gap-3">
+                                    {project.demo && (
+                                        <Magnetic><a
+                                            href={project.demo}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3.5 font-semibold text-cream transition-colors duration-300 hover:bg-ink"
+                                        >
+                                            <Globe className="size-4" />
+                                            Live demo
+                                            <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
+                                        </a></Magnetic>
+                                    )}
+                                    {project.github && (
+                                        <a
+                                            href={project.github}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-3.5 font-semibold transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-blush"
+                                        >
+                                            <Github className="size-4" />
+                                            Source code
+                                            <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
+                                        </a>
+                                    )}
+                                </div>
+                            )}
+                        </Reveal>
+                    </div>
+                </div>
+            </header>
+
+            <div className="shell pb-24 md:pb-36">
+                <div className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
+                    {/* Media */}
+                    <div className="space-y-6 lg:col-span-7">
+                        <ImageReveal
+                            className={
+                                isTall
+                                    ? 'mx-auto max-w-sm shadow-[0_40px_80px_-30px_rgba(21,21,21,0.6)]'
+                                    : 'bg-blush-soft/60'
+                            }
+                        >
+                            <Image
+                                src={project.image.src}
+                                alt={project.image.alt}
+                                width={project.image.width}
+                                height={project.image.height}
+                                priority
+                                sizes="(min-width: 1024px) 55vw, 100vw"
+                                className={isTall ? 'h-auto w-full' : 'h-auto w-full p-4 md:p-8'}
+                            />
+                        </ImageReveal>
+
+                        {project.video && (
+                            <Reveal>
+                                <figure className="rounded-[2rem] bg-ink p-3 md:p-4">
+                                    <AutoVideo src={project.video} label={`Screen recording of ${project.name}`} />
+                                    <figcaption className="eyebrow px-2 pb-1 pt-4 text-[10px] text-cream/60">
+                                        Screen recording
+                                    </figcaption>
+                                </figure>
+                            </Reveal>
+                        )}
+                    </div>
+
+                    {/* Details */}
+                    <div className="lg:col-span-5">
+                        <div className="lg:sticky lg:top-28">
+                            <Reveal>
+                                <h2 className="eyebrow mb-6 text-wine">Key features</h2>
+                                <ol className="border-b border-ink/15">
+                                    {project.features.map((feature, i) => (
+                                        <li
+                                            key={feature}
+                                            className="group flex items-baseline gap-5 border-t border-ink/15 py-5 transition-[padding] duration-500 ease-out-expo hover:pl-2"
+                                        >
+                                            <span className="font-mono text-xs text-ink/55 transition-colors group-hover:text-wine">
+                                                {String(i + 1).padStart(2, '0')}
+                                            </span>
+                                            <span className="text-lg font-medium leading-snug">{feature}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </Reveal>
+
+                            <Reveal className="mt-12" delay={0.1}>
+                                <h2 className="eyebrow mb-6 text-wine">Built with</h2>
+                                <ul className="flex flex-wrap gap-2">
+                                    {project.stack.map((tech) => (
+                                        <li key={tech} className="rounded-full border border-ink/25 px-4 py-2 text-sm font-medium">
+                                            {tech}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Reveal>
                         </div>
-                    </motion.div>
-
-                    {/* Media & Features - More Compact Grid */}
-                    <div className="grid lg:grid-cols-2 gap-16 items-start">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
-                            viewport={{ once: true }}
-                            className="space-y-8"
-                        >
-                            {project.mainImage && (
-                                <div className="rounded-3xl overflow-hidden shadow-2xl bg-white/30 backdrop-blur-sm p-4">
-                                    <img
-                                        src={project.mainImage}
-                                        alt={project.name}
-                                        className="w-full h-auto object-cover rounded-2xl"
-                                    />
-                                </div>
-                            )}
-
-                            {project.mainVideo && (
-                                <div className="rounded-3xl overflow-hidden shadow-2xl bg-[#151515]/5 p-4">
-                                    <video
-                                        src={project.mainVideo}
-                                        autoPlay
-                                        loop
-                                        muted
-                                        playsInline
-                                        className="w-full h-auto object-cover rounded-2xl"
-                                    />
-                                </div>
-                            )}
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
-                            viewport={{ once: true }}
-                        >
-                            <h2 className="text-xs uppercase tracking-[0.4em] text-[#89023e] font-bold mb-12">Key Features</h2>
-                            <div className="grid gap-4">
-                                {project.features.map((feature, i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ opacity: 0, y: 10 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.5, delay: i * 0.1 }}
-                                        viewport={{ once: true }}
-                                        className="flex items-start gap-4 p-6 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-2xl transition-all duration-300 border border-transparent hover:border-[#89023e]/10 group"
-                                    >
-                                        <div className="mt-1 text-[#89023e] group-hover:scale-110 transition-transform">
-                                            <CheckCircle2 size={18} />
-                                        </div>
-                                        <p className="text-lg font-medium text-[#151515]/80">{feature}</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
                     </div>
                 </div>
             </div>
 
-            <Footer />
-        </main>
+            {/* Next project */}
+            <Link
+                href={`/projects/${next.slug}`}
+                data-cursor="Next"
+                className="group block border-t border-ink/15 transition-colors duration-700 hover:bg-blush-soft/60"
+            >
+                <div className="shell flex items-center justify-between gap-6 py-14 md:py-20">
+                    <div className="min-w-0">
+                        <p className="eyebrow mb-4 text-ink/60">Next project / {next.id}</p>
+                        <p className="display text-[clamp(2.25rem,7vw,6rem)] font-medium leading-none transition-[transform,color] duration-700 ease-out-expo group-hover:translate-x-3 group-hover:text-wine">
+                            {next.name}
+                        </p>
+                    </div>
+                    <span className="grid size-14 shrink-0 place-items-center rounded-full border border-ink/25 transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-wine group-hover:bg-wine group-hover:text-cream md:size-24">
+                        <ArrowUpRight className="size-6 md:size-9" />
+                    </span>
+                </div>
+            </Link>
+        </article>
     );
 }

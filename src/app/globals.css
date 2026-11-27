@@ -1,90 +1,157 @@
 @import "tailwindcss";
 
-:root {
-    --background: #FA9CC6;
-    --foreground: #151515;
-
-    /* Palette */
-    --color-primary: #89023e;
-    --color-secondary: #ea638c;
-    --color-accent: #ffffff;
-    --color-footer-bg: #151515;
-    --color-text-main: #151515;
-    --color-text-muted: #151515/60;
-
-    --font-heading: var(--font-bangers);
-    --font-ui: var(--font-rajdhani);
-}
-
 @theme {
-    --color-primary: #89023e;
-    --color-primary-dark: #89023e;
-    --color-footer: #151515;
-    --color-gray-900: #212121;
+    /* Palette — same identity as before, now named once */
+    --color-blush: #fa9cc6;
+    --color-blush-soft: #fcbad7;
+    --color-cream: #fff1f7;
+    --color-ink: #151515;
+    --color-wine: #89023e;
+    --color-rose: #ea638c;
 
-    --font-bangers: var(--font-bangers);
-    --font-rajdhani: var(--font-rajdhani);
+    --font-display: var(--font-fraunces), "Playfair Display", Georgia, serif;
+    --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --animate-marquee: marquee 36s linear infinite;
+    --animate-spin-slow: spin 22s linear infinite;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-drift: drift 18s ease-in-out infinite alternate;
+
+    @keyframes float {
+        50% {
+            transform: translateY(-14px) rotate(var(--float-rotate, 0deg));
+        }
+    }
+
+    @keyframes drift {
+        to {
+            transform: translate(8%, 12%) scale(1.15);
+        }
+    }
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
 }
 
-body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-serif), serif;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-}
+@layer base {
+    html {
+        background-color: var(--color-blush);
+        overflow-x: clip;
+        color: var(--color-ink);
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-color: var(--color-wine) transparent;
+        scrollbar-width: thin;
+    }
 
-/* Street Art & Fighting Game Utilities */
-.graffiti-text {
-    font-family: var(--font-bangers), cursive;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    -webkit-text-stroke: 1px #000;
-    text-shadow: 4px 4px 0px #000;
-}
+    body {
+        min-height: 100dvh;
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+    }
 
-.game-ui-text {
-    font-family: var(--font-rajdhani), sans-serif;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-}
+    /* Soft paper grain over the whole page */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        pointer-events: none;
+        opacity: 0.22;
+        mix-blend-mode: soft-light;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-.black-stroke {
-    -webkit-text-stroke: 1px black;
-}
+    ::selection {
+        background: var(--color-wine);
+        color: var(--color-cream);
+    }
 
-.brutal-border {
-    border: 4px solid #ea638c;
-    box-shadow: 6px 6px 0px #000;
-}
+    :focus-visible {
+        outline: 2px solid var(--color-wine);
+        outline-offset: 4px;
+        border-radius: 4px;
+    }
 
-.trapezoid-clip {
-    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
-}
+    [id] {
+        scroll-margin-top: 6rem;
+    }
 
-.trapezoid-clip-reverse {
-    clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 10% 100%);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-    background: #212121;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #ea638c;
-    border-radius: 0px;
-}
-
-
-@layer utilities {
-    .text-balance {
+    h1,
+    h2,
+    h3 {
         text-wrap: balance;
     }
 
-    .mask-gradient-bottom {
-        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    p {
+        text-wrap: pretty;
+    }
+}
+
+/* Page gutter + max width used by every section */
+@utility shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: 1.5rem;
+
+    @media (width >= 48rem) {
+        padding-inline: 3rem;
+    }
+
+    @media (width >= 80rem) {
+        padding-inline: 4rem;
+    }
+}
+
+/* Small mono label used above sections */
+@utility eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+/* Display type: Fraunces with its soft axis turned up */
+@utility display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 70;
+    letter-spacing: -0.035em;
+}
+
+/* Outlined display type (footer wordmark) */
+@utility text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-rose);
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

@@ -1,17 +1,17 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import About from '@/components/About';
+import Hero from '@/components/Hero';
+import Marquee from '@/components/Marquee';
 import ProjectsList from '@/components/ProjectsList';
+import Services from '@/components/Services';
 
 export default function Home() {
     return (
-        <main className="min-h-screen bg-[#FA9CC6] text-[#151515] selection:bg-[#ea638c] selection:text-white flex flex-col">
-            <Header />
-            <div className="flex-grow pt-24">
-                <About />
-                <ProjectsList />
-            </div>
-            <Footer />
-        </main>
+        <>
+            <Hero />
+            <Marquee />
+            <ProjectsList />
+            <Services />
+            <About />
+        </>
     );
 }

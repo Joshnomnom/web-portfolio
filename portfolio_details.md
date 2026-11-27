@@ -1,4 +1,3 @@
-remove skill section in home page, create top right menu that has a profile picture path(public/images/hero/me2.png) and when click on it, it will navigate to the profile page containing the following details:
 - name: jakkapat kaiya
 - email: jakkapat.kai@gmail.com, gogo01helo@gmail.com
 - phone: 0650236086
@@ -23,7 +22,3 @@ remove skill section in home page, create top right menu that has a profile pict
         Expo 6/10
         Figma 8/10
         Docker 3/10
-
-and links Projecs show only name and Details button, when click on it, it will navigate to the project page like in home page but smaller
-
-create with cool animation and smooth transition fit into theme

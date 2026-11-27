@@ -1,44 +1,87 @@
-'use client';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { profile } from '@/data/site';
+import CopyEmail from '@/components/CopyEmail';
+import LocalTime from '@/components/LocalTime';
+import Magnetic from '@/components/Magnetic';
+import Wordmark from '@/components/Wordmark';
+import Reveal from '@/components/Reveal';
 
 export default function Footer() {
     return (
-        <footer className="bg-[#151515] py-24 px-12 md:px-24">
-            <div className="max-w-5xl mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-start gap-16 md:gap-32 pb-24 border-b border-white/5">
-                    <div className="md:w-1/2">
-                        <h2 className="text-4xl md:text-6xl text-white font-medium leading-none tracking-tighter mb-8">
-                            Let's build the <br />
-                            next big <span className="text-[#ea638c] italic">thing</span> together.
-                        </h2>
-                        <a href="mailto:jakkapat.kai@gmail.com" className="group text-xl md:text-2xl text-white/60 hover:text-white transition-colors duration-300 font-serif">
-                            jakkapat.kai@gmail.com
-                            <div className="h-[1px] w-0 group-hover:w-full bg-[#ea638c] transition-all duration-500 mt-1" />
-                        </a>
-                    </div>
+        <footer id="contact" data-theme="dark" className="relative overflow-hidden mt-auto rounded-t-[2rem] bg-ink text-cream md:rounded-t-[3rem]">
+            <div className="shell pb-10 pt-20 md:pt-32">
+                <Reveal>
+                    <p className="eyebrow mb-8 text-cream/50">Contact</p>
+                    <h2 className="display max-w-4xl text-[clamp(2.5rem,7vw,6rem)] font-medium leading-[0.98]">
+                        Let&rsquo;s build the next big <em className="text-rose">thing</em> together.
+                    </h2>
 
-                    <div className="md:w-1/2 flex flex-col md:items-end space-y-8">
-                        <div className="text-right">
-                            <span className="text-[10px] uppercase tracking-[0.3em] text-white/30 block mb-3 font-bold">Social</span>
-                            <a href="https://github.com/Joshnomnom" target="_blank" rel="noopener noreferrer" className="text-xl md:text-2xl text-white/60 hover:text-white transition-colors duration-300 font-serif block">
-                                GitHub
-                            </a>
-                        </div>
-                        <div className="text-right">
-                            <span className="text-[10px] uppercase tracking-[0.3em] text-white/30 block mb-3 font-bold">Location</span>
-                            <span className="text-xl md:text-2xl text-white/60 font-serif block">
-                                Bangkok, Thailand
+                    <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-5 md:mt-16">
+                        <a href={`mailto:${profile.email}`} data-cursor="Email" className="group inline-flex max-w-full items-center gap-4">
+                            <span className="relative break-all text-xl md:text-3xl">
+                                {profile.email}
+                                <span className="absolute inset-x-0 -bottom-1.5 h-px bg-cream/25" />
+                                <span className="absolute inset-x-0 -bottom-1.5 h-px origin-left scale-x-0 bg-rose transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
                             </span>
-                        </div>
+                            <Magnetic strength={0.5}>
+                                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-rose text-ink transition-transform duration-500 ease-out-expo group-hover:rotate-45 md:size-14">
+                                    <ArrowUpRight className="size-5 md:size-6" />
+                                </span>
+                            </Magnetic>
+                        </a>
+                        <CopyEmail email={profile.email} />
                     </div>
+                </Reveal>
+
+                <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-cream/10 pt-10 md:mt-28 md:grid-cols-4">
+                    <div>
+                        <dt className="eyebrow mb-3 text-cream/45">Social</dt>
+                        <dd>
+                            <a
+                                href={profile.github.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-lg text-cream/80 transition-colors hover:text-rose"
+                            >
+                                GitHub <ArrowUpRight className="size-4" />
+                            </a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="eyebrow mb-3 text-cream/45">Phone</dt>
+                        <dd>
+                            <a href={profile.phone.href} className="text-lg text-cream/80 transition-colors hover:text-rose">
+                                {profile.phone.display}
+                            </a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="eyebrow mb-3 text-cream/45">Location</dt>
+                        <dd className="text-lg text-cream/80">{profile.location}</dd>
+                    </div>
+                    <div>
+                        <dt className="eyebrow mb-3 text-cream/45">Local time</dt>
+                        <dd className="text-lg text-cream/80">
+                            <LocalTime timeZone={profile.timeZone} /> <span className="text-cream/45">ICT</span>
+                        </dd>
+                    </div>
+                </dl>
+
+                <div className="mt-16">
+                    <Wordmark text={profile.name} />
                 </div>
 
-                <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <span className="text-[10px] uppercase tracking-[0.4em] text-white/20 font-bold">
-                        &copy; 2026 Jakkapat Kaiya
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.4em] text-white/20 font-bold">
-                        Developer Portfolio
-                    </span>
+                <div className="mt-8 flex items-center justify-between gap-6">
+                    <p className="eyebrow text-[10px] text-cream/45">
+                        &copy; {new Date().getFullYear()} {profile.name}
+                    </p>
+                    <a
+                        href="#top"
+                        className="eyebrow group inline-flex items-center gap-2 text-[10px] text-cream/60 transition-colors hover:text-rose"
+                    >
+                        Back to top
+                        <ArrowUp className="size-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
+                    </a>
                 </div>
             </div>
         </footer>
